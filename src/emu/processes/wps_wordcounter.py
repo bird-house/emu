@@ -53,7 +53,9 @@ class WordCounter(Process):
 
         def words(f):
             for line in f:
-                yield from wordre.findall(line.decode("UTF-8"))
+                if isinstance(line, bytes):
+                    line = line.decode("utf-8")
+                yield from wordre.findall(line)
 
         counts = Counter(words(request.inputs["text"][0].stream))
         sorted_counts = sorted([(v, k) for (k, v) in counts.items()], reverse=True)
